@@ -18,6 +18,6 @@ Minifilter，即文件微过滤驱动，是Windows操作系统文件系统内的
 如图1-2所示，项目分为三个模块：在Windows内核的minifilter模块，大部分功能实现于minifilter中；另外两个在桌面端，分别是特权加密解密模块，负责从桌面发送单独加密或解密文件的命令到minifilter；进程授权模块，负责添加或修改进程的权限。  
  ![](https://github.com/hkx3upper/FOKS-TROT/blob/main/Resources/1-2.jpg) 
 ## 4.使用的工具  
-（1）使用Windbg和VMware Workstation Pro中的Windows 10虚拟机进行串口调试[ ]。
-（2）使用OsrLoader加载驱动，使用DebugView打印驱动输出信息。
-（3）项目开发过程中，使用FileSpy抓取IRP，分析IRP参数。
+（1）使用Windbg和VMware Workstation Pro中的Windows 10虚拟机进行串口调试。  
+（2）使用OsrLoader加载驱动，使用DebugView打印驱动输出信息。  
+（3）项目开发过程中，使用FileSpy抓取IRP，分析IRP参数。  
