@@ -13,12 +13,12 @@
 Minifilter，即文件微过滤驱动，是Windows操作系统文件系统内的一个组件，由Filter Manager统一管理。通过在minifilter中注册想要监听的事件，它可以过滤包括打开 
 （Create）、读操作（Read）、写操作（Write）等由IO管理器发往文件系统的IRP请求。  
 如图1-1所示，本次操作是由应用程序发起的缓冲读操作，此时缓冲还未建立，所以IRP由IO管理器建立，经过minifilter发往文件系统驱动，然后文件系统驱动建立缓冲，由缓冲管理器以及内存管理器协同发起非缓冲分页读操作（箭头6），该请求被IO管理器封装为IRP，经过minifilter发往再次文件系统驱动，文件系统驱动从磁盘中读取文件（箭头7、8、9），然后逐步返回。  
- ![](https://github.com/hkx3upper/FOKS-TROT/blob/main/Resources/1-1.jpg)
+![1-1](https://user-images.githubusercontent.com/41336794/170848292-e728878e-5acf-43fe-bef0-862bca2e0e0d.jpg)
 可见，每次IRP从IO管理器发往文件系统驱动时会进入minifilter一次，从文件系统驱动返回IO管理器也会进入minifilter，在读操作中，前者称为PreRead，后者称为PostRead。
 ***
 ## 3.项目的组成部分  
 如图1-2所示，项目分为三个模块：在Windows内核的minifilter模块，大部分功能实现于minifilter中；另外两个在桌面端，分别是特权加密解密模块，负责从桌面发送单独加密或解密文件的命令到minifilter；进程授权模块，负责添加或修改进程的权限。  
- ![](https://github.com/hkx3upper/FOKS-TROT/blob/main/Resources/1-2.jpg) 
+![1-2](https://user-images.githubusercontent.com/41336794/170848300-e7efc119-2de2-4945-b9e3-c2496522c1f7.jpg)
 ***
 ## 4.使用的工具  
 （1）使用Windbg和VMware Workstation Pro中的Windows 10虚拟机进行串口调试。  
