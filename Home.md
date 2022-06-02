@@ -8,6 +8,7 @@
 * StreamContext和文件标识尾； 
 * 读和写的SwapBuffers；   
 * 密文挪用和扩展文件大小；  
+* 文件大小EOF与StreamContext->FileSize；  
 * 重入和特权加密、特权解密；  
 * 重命名方式读写文件；  
 * 授权进程的控制与保护。  
