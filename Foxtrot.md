@@ -57,10 +57,8 @@ Find the registry key: HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Sessi
 Create a new one Debug Print Filter, create a new dword value "default" under this key, the hexadecimal is 0xF, and then restart the computer
 DebugView as administrator, set `Capture->Capture Kernel` to display driver log
 ````
-4. Download the installation package  
-  
-[![Download](https://img.shields.io/badge/Download-5.09MB-green.svg "Download")](https://github.com/hkx3upper/FOKS-TROT/releases/ "Download ")  
-`If ​​you download the installation package, you don't need to compile the project manually, you can skip to step 10 directly`  
+4. Download the installation package[![Download](https://img.shields.io/badge/Download-5.09MB-green.svg "Download")](https://github.com/hkx3upper/FOKS-TROT/releases/ "Download ")  
+If ​​you download the installation package, you don't need to compile the project manually, you can skip to step 10 directly  
 5. Install and import the CNG library  
 ````
 https://www.microsoft.com/en-us/download/details.aspx?id=30688
